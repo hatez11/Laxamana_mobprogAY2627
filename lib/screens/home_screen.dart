@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,7 +24,12 @@ class _HomeScreenState extends State<HomeScreen> {
         backgroundColor: FB_TEXT_COLOR_WHITE,
         elevation: 2,
         title: CustomText(
-          text: 'facebook',
+          text: [
+            'LaxSocial',
+            'Notifications',
+            'Friends',
+            'Profile',
+          ][_selectedIndex],
           fontSize: 25.sp,
           color: FB_PRIMARY,
           fontWeight: FontWeight.bold,
@@ -33,9 +39,9 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: const [
           NewsFeedScreen(),
-          Center(
-            child: Text('Notifications'),
-          ),
+          NotificationScreen(),
+          Center(child: Text('Friends')),
+          Center(child: Text('Profile')),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -56,6 +62,14 @@ class _HomeScreenState extends State<HomeScreen> {
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.people),
+            label: 'Friends',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
           ),
         ],
         selectedItemColor: FB_PRIMARY,

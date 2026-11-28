@@ -11,7 +11,7 @@ class NewsFeedScreen extends StatelessWidget {
       children: const [
         NewsFeedCard(
           userName: 'Hero Laxamana',
-          postContent: 'LabAct1 Test',
+          postContent: 'I miss you baby ko @Aliyah Fernandez',
           numLikes: 123,
           date: 'October 11',
         ),
@@ -21,6 +21,58 @@ class NewsFeedScreen extends StatelessWidget {
           numLikes: 200,
           hasImage: true,
           date: 'December 2',
+        ),
+        NewsFeedCard(
+          userName: 'Alex Santos',
+          postContent: 'Good morning everyone!',
+          numLikes: 85,
+          date: 'November 15',
+        ),
+        NewsFeedCard(
+          userName: 'Maria Cruz',
+          postContent: 'Enjoying my weekend!',
+          numLikes: 156,
+          hasImage: true,
+          date: 'November 16',
+        ),
+        NewsFeedCard(
+          userName: 'John Reyes',
+          postContent: 'Keep working hard!',
+          numLikes: 98,
+          date: 'November 17',
+        ),
+        NewsFeedCard(
+          userName: 'Anna Garcia',
+          postContent: 'Beautiful day today.',
+          numLikes: 245,
+          hasImage: true,
+          date: 'November 18',
+        ),
+        NewsFeedCard(
+          userName: 'Mark Dela Cruz',
+          postContent: 'Never stop learning.',
+          numLikes: 67,
+          date: 'November 19',
+        ),
+        NewsFeedCard(
+          userName: 'Sofia Ramos',
+          postContent: 'Making new memories!',
+          numLikes: 312,
+          hasImage: true,
+          date: 'November 20',
+        ),
+        NewsFeedCard(
+          userName: 'Daniel Flores',
+          postContent: 'Have a great day!',
+          numLikes: 134,
+          date: 'November 21',
+        ),
+        NewsFeedCard(
+          userName: 'Ella Mendoza',
+          postContent: 'Stay positive and keep smiling!',
+          numLikes: 421,
+          hasImage: true,
+          date: 'November 22',
         ),
       ],
     );
