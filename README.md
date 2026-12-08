@@ -35,3 +35,19 @@ One of the challenges I encountered was fixing errors in the Dart code, especial
 I solved these problems by reviewing the code, correcting the missing parts, and testing the application again using Flutter.
 
 After fixing the errors, the application successfully ran in Chrome.
+
+## Laboratory Discussion – Lab Activity 3A
+
+## Discussion
+
+### 1. Integrating Widgets into Another Screen
+
+I integrated reusable widgets into the Profile Screen to make the code organized and easier to manage. I reused the `CustomButton` widget for the Add to Story and Edit Profile buttons. I also reused the `NewsFeedCard` widget to display posts in the Posts tab. The Profile Screen was connected to the Home Screen using the PageView and bottom navigation bar.
+
+### 2. Challenges Encountered and How I Solved Them
+
+One challenge I encountered was fixing import errors after renaming some widget files. I solved this by updating the import paths to match the new file names. I also experienced a bottom overflow issue when adjusting the navigation bar size, which I fixed by removing the restricted height. Another challenge was organizing the Profile Screen layout, which I solved by using Flutter widgets such as Stack, Column, Row, TabBar, and GridView.
+
+### 3. What I Learned
+
+Through this activity, I learned how to create reusable widgets and use them in different screens. I also learned how to organize Flutter project files, work with image assets, and create a Profile Screen with different tabs. This activity helped me understand how to build a more organized and functional mobile application.

@@ -5,6 +5,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,23 +26,24 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 2,
         title: CustomText(
           text: [
-            'LaxSocial',
+            'MetaBook',
             'Notifications',
             'Friends',
             'Profile',
           ][_selectedIndex],
-          fontSize: 25.sp,
+          fontSize: 18.sp,
           color: FB_PRIMARY,
           fontWeight: FontWeight.bold,
         ),
       ),
+
       body: PageView(
         controller: _pageController,
         children: const [
           NewsFeedScreen(),
           NotificationScreen(),
           Center(child: Text('Friends')),
-          Center(child: Text('Profile')),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -49,38 +51,48 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
       ),
+
       bottomNavigationBar: BottomNavigationBar(
-        showSelectedLabels: false,
-        showUnselectedLabels: false,
-        currentIndex: _selectedIndex,
-        onTap: _onTappedBar,
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.notifications),
-            label: 'Notifications',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.people),
-            label: 'Friends',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
-        ],
-        selectedItemColor: FB_PRIMARY,
-      ),
+  backgroundColor: Colors.white,
+  elevation: 5,
+  type: BottomNavigationBarType.fixed,
+  showSelectedLabels: true,
+  showUnselectedLabels: true,
+  selectedFontSize: 5.sp,
+  unselectedFontSize: 5.sp,
+  currentIndex: _selectedIndex,
+  onTap: _onTappedBar,
+  selectedItemColor: FB_PRIMARY,
+  unselectedItemColor: Colors.grey,
+  iconSize: 10.sp,
+  items: const [
+    BottomNavigationBarItem(
+      icon: Icon(Icons.home),
+      label: 'Home',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.notifications),
+      label: 'Notifications',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.people),
+      label: 'Friends',
+    ),
+    BottomNavigationBarItem(
+      icon: Icon(Icons.person),
+      label: 'Profile',
+    ),
+  ],
+),
     );
   }
 
+  // Navigation bar tap function
   void _onTappedBar(int value) {
     setState(() {
       _selectedIndex = value;
     });
+
     _pageController.jumpToPage(value);
   }
 
